@@ -1,0 +1,15 @@
+{
+  "name": "Curso de JavaScript e TypeScript — juntos desde o primeiro conceito",
+  "short_name": "Curso JS+TS",
+  "description": "25 capítulos e 206 exercícios em TypeScript executáveis no navegador, com revisão espaçada, diagnóstico e desafios de especialista.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#f7df1e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
