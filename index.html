@@ -2102,7 +2102,191 @@
         .home-progresso-resumo { white-space:normal; }
       }
 
-    </style>
+    
+      /* ===== Home sem hero: capítulos direto no topo =====
+         Título e busca compacta na mesma linha; capítulo é um bloco com
+         borda fina, estado em círculo e itens em uma linha por coluna. */
+      .home-trilha { margin-top:.7rem; }
+      .home-trilha-topo {
+        display:flex; align-items:center; justify-content:space-between;
+        gap:.9rem 1.5rem; flex-wrap:wrap;
+      }
+      .home-trilha h2 {
+        margin:0; font-size:1.375rem; font-weight:800;
+        line-height:1.25; letter-spacing:-.01em;
+      }
+      .home-busca-linha {
+        display:flex; align-items:center; gap:.5rem;
+        margin-top:0; flex-wrap:nowrap;
+      }
+      .home-busca { position:relative; display:block; flex:0 1 24.5rem; min-width:0; }
+      .home-busca-icone {
+        position:absolute; left:.7rem; top:50%; transform:translateY(-50%);
+        color:#93a9c9; font-size:1.1rem; line-height:1; pointer-events:none;
+      }
+      .home-busca-input {
+        width:100%; min-height:2.75rem; padding:.5rem .85rem .5rem 2.1rem;
+        border:1px solid var(--line); border-radius:.55rem;
+        background:#1c2f52; color:#f5f8ff; font-size:.92rem;
+      }
+      .home-busca-input::placeholder { color:#93a9c9; }
+      .home-busca-limpar, .home-expandir-btn {
+        min-height:2.75rem; padding:.5rem .85rem; white-space:nowrap;
+        border:1px solid var(--line); border-radius:.55rem;
+        background:transparent; color:#dbe7f7;
+        font-size:.88rem; font-weight:700;
+      }
+      @media (hover:hover) {
+        .home-busca-limpar:hover, .home-expandir-btn:hover {
+          background:var(--hover); border-color:var(--line); color:#fff;
+          text-decoration:none; transform:none;
+        }
+      }
+      .home-busca-resultado { margin:.85rem 0 0; }
+
+      /* Fase discreta, em uma linha */
+      .home-nivel { margin-top:1.65rem; }
+      .home-nivel-topo {
+        display:flex; align-items:baseline; justify-content:flex-start;
+        gap:.45rem; margin:0 0 .7rem; padding:0; border:0;
+      }
+      .home-nivel-topo h3 { margin:0; font-size:1rem; font-weight:800; }
+      .home-nivel-meta { color:#a9bedd; font-size:.9rem; font-weight:600; }
+
+      /* Capítulo como bloco */
+      .capitulos-lista { display:grid; gap:.65rem; margin-top:0; border-top:0; }
+      .capitulo-linha {
+        border:1px solid var(--line); border-radius:.7rem;
+        background:#1b2d4f; overflow:hidden;
+      }
+      .capitulo-linha.concluido { border-color:var(--line); }
+      .capitulo-linha.atual { border-color:rgba(255,214,10,.65); }
+      .capitulo-linha-topo {
+        display:flex; align-items:center; gap:.85rem; padding:.8rem 1rem;
+      }
+      .capitulo-estado {
+        display:grid; place-items:center; flex-shrink:0;
+        width:1.35rem; height:1.35rem; border-radius:50%;
+        border:1.5px solid #7d97bd; color:#5eeab0;
+        font-size:.78rem; font-weight:900; line-height:1;
+      }
+      .capitulo-linha.concluido .capitulo-estado {
+        border-color:rgba(94,234,176,.85); background:rgba(94,234,176,.12);
+      }
+      .capitulo-linha.atual:not(.concluido) .capitulo-estado {
+        border-color:rgba(255,214,10,.85);
+      }
+      .capitulo-linha-texto { flex:1; min-width:0; }
+      .capitulo-titulo-btn {
+        min-height:2.2rem; padding:.2rem 0;
+        font-size:1rem; font-weight:800; line-height:1.35;
+      }
+      .capitulo-subtitulo {
+        margin:.05rem 0 0; color:#a9bedd; font-size:.9rem; line-height:1.45;
+      }
+      .capitulo-linha-direita {
+        display:flex; align-items:center; gap:.7rem;
+        flex-shrink:0; margin-left:auto;
+      }
+      .capitulo-resolvidos {
+        color:#a9bedd; font-size:.9rem; font-weight:600; white-space:nowrap;
+      }
+      .capitulo-pill {
+        padding:.18rem .6rem; border-radius:999px; white-space:nowrap;
+        font-size:.8rem; font-weight:800; line-height:1.35;
+      }
+      .capitulo-pill.concluido {
+        color:#5eeab0; border:1px solid rgba(94,234,176,.55);
+        background:rgba(94,234,176,.1);
+      }
+      .capitulo-pill.lido {
+        color:#8fd0ff; border:1px solid rgba(143,208,255,.5);
+        background:rgba(143,208,255,.08);
+      }
+      .capitulo-expandir {
+        min-height:2.75rem; min-width:2.75rem; margin:0; padding:.4rem .55rem;
+        border:0; border-radius:.5rem; background:transparent;
+      }
+      .capitulo-seta { color:#c9d9f0; font-size:.95rem; }
+      @media (hover:hover) {
+        .capitulo-expandir:not(:disabled):hover {
+          background:var(--hover); border-color:transparent; transform:none;
+        }
+        .capitulo-expandir:not(:disabled):hover .capitulo-seta { color:#fff; }
+      }
+      .capitulo-expandir:disabled { opacity:.55; }
+
+      /* Painel expandido: duas colunas, itens em uma linha */
+      .capitulo-painel {
+        gap:1.2rem 3rem; padding:.95rem 1.1rem 1.1rem;
+        border-top:1px solid rgba(61,90,138,.65);
+        background:rgba(23,37,63,.55);
+      }
+      .capitulo-coluna-titulo {
+        margin:0 0 .55rem; color:#93a9c9; font-size:.74rem; font-weight:800;
+        letter-spacing:.09em; text-transform:uppercase;
+      }
+      .home-itens-lista { display:grid; gap:0; }
+      .home-item {
+        display:flex; align-items:center; gap:.55rem; width:100%;
+        min-height:2.75rem; padding:.5rem .6rem;
+        border:0; border-radius:.5rem; background:transparent;
+        color:#eef4ff; text-align:left; box-shadow:none;
+      }
+      .home-item.resolvido { border-color:transparent; }
+      .home-item-numero {
+        flex-shrink:0; min-width:0; padding-top:0;
+        color:#a9bedd; font-family:inherit;
+        font-size:.92rem; font-weight:600;
+      }
+      .home-item.resolvido .home-item-numero { color:#a9bedd; }
+      .home-item-titulo {
+        display:inline; flex:0 1 auto; min-width:0;
+        font-size:.95rem; font-weight:650; line-height:1.35;
+      }
+      .home-item-titulo::after { content:none; }
+      .home-item-dificuldade {
+        flex-shrink:0; color:#93a9c9; font-size:.88rem; font-weight:550;
+        white-space:nowrap;
+      }
+      .home-item-check {
+        flex-shrink:0; margin-left:auto; padding-left:.8rem;
+        color:#5eeab0; font-size:.95rem; font-weight:900; line-height:1;
+      }
+      .home-item--secao .home-item-check { margin-left:.15rem; padding-left:0; }
+      .home-item-rascunho {
+        flex-shrink:0; margin-left:auto; padding-left:.8rem;
+        color:#fbbf24; font-size:.82rem; font-weight:700; white-space:nowrap;
+      }
+      @media (hover:hover) {
+        .home-item:hover {
+          background:var(--hover); border-color:transparent;
+          box-shadow:none; transform:none;
+        }
+      }
+      .home-item:focus-visible {
+        background:var(--hover); border-color:transparent;
+        outline:2px solid #ffd60a; outline-offset:-2px;
+      }
+      .home-item:active { background:#26385c; border-color:transparent; }
+
+      @media (max-width:48rem) {
+        .home-trilha-topo { flex-direction:column; align-items:stretch; gap:.85rem; }
+        .home-busca-linha { flex-wrap:wrap; }
+        .home-busca { flex:1 1 100%; }
+        .home-expandir-btn { flex:1 1 0; }
+        .capitulo-painel { padding:.9rem .85rem 1rem; }
+      }
+      @media (max-width:36rem) {
+        .capitulo-linha-topo { gap:.7rem; padding:.75rem .85rem; }
+        .capitulo-linha-direita { gap:.45rem; }
+        .capitulo-resolvidos { font-size:.85rem; }
+        .capitulo-resolvidos-palavra { display:none; }
+        .capitulo-expandir { min-width:2.5rem; }
+        .capitulo-pill { display:none; }
+        .home-item { padding-inline:.45rem; }
+      }
+</style>
   </head>
   <body>
     <div id="root">
@@ -18395,7 +18579,7 @@ alternarCapitulo=(id)=>setAbertos((atual)=>({...atual,[id]:!atual[id]})),
 expandirTodos=()=>setAbertos(Object.fromEntries(_.map((m)=>[m.id,!0]))),
 recolherTodos=()=>setAbertos({}),
 totalResultados=termo?_.map(filtrarCapitulo).filter(Boolean).length:_.length;
-return A.jsxs("div",{children:[A.jsx("header",{className:"home-hero",children:A.jsxs("div",{className:"home-hero-grade",children:[A.jsxs("div",{children:[A.jsxs("h1",{className:"home-titulo font-display",children:["JavaScript e ",A.jsx("span",{className:"ts",children:"TypeScript"}),", ",A.jsx("span",{className:"juntos",children:"juntos"})," desde o primeiro conceito"]}),A.jsx("p",{className:"home-subtitulo",children:"Cada conceito nasce em JavaScript e TypeScript ao mesmo tempo: teoria profunda e exercícios difíceis, executáveis aqui no navegador."}),A.jsxs("div",{className:"home-numeros",children:[A.jsxs("span",{className:"destaque",children:[A.jsx("strong",{children:_.length})," capítulos"]}),A.jsxs("span",{children:[A.jsx("strong",{children:totalSecoes})," seções"]}),A.jsxs("span",{children:[A.jsx("strong",{children:Aa})," exercícios"]})]}),A.jsxs("div",{className:"home-ctas",children:[s?A.jsxs("button",{type:"button",onClick:c,className:"home-cta-primario font-display",children:[A.jsx(po,{size:20,strokeWidth:2.5}),a===0?"Começar pelo capítulo 1":"Continuar: "+s]}):A.jsxs("button",{type:"button",onClick:verTrilha,className:"home-cta-primario font-display",children:[A.jsx(fo,{size:20,strokeWidth:2.5}),"Curso concluído — rever a trilha"]}),(a>0||o.size>0)&&A.jsx("span",{className:"home-progresso-resumo",children:fmt(e)+" XP · "+a+"/"+Aa+" exercícios · "+o.size+"/"+_.length+" capítulos"})]})]})]})}),A.jsxs("section",{id:"trilha-do-curso","aria-label":"Trilha do curso",className:"home-trilha",children:[A.jsx("h2",{className:"font-display font-black text-white",children:"Capítulos, seções e exercícios"}),A.jsxs("div",{className:"home-busca-linha",children:[A.jsxs("label",{className:"home-busca",children:[A.jsx("input",{type:"search",value:busca,onChange:(ev)=>setBusca(ev.target.value),onKeyDown:(ev)=>{if(ev.key==="Escape")setBusca("")},placeholder:"Capítulo, seção, exercício ou conceito…","aria-label":"Buscar capítulo, seção ou exercício",className:"home-busca-input"})]}),busca&&A.jsx("button",{type:"button",onClick:()=>setBusca(""),className:"home-busca-limpar font-display",children:"Limpar"}),A.jsx("button",{type:"button",onClick:expandirTodos,className:"home-expandir-btn font-display",children:"Expandir todos"}),A.jsx("button",{type:"button",onClick:recolherTodos,className:"home-expandir-btn font-display",children:"Recolher todos"})]}),termo&&A.jsx("p",{className:"home-busca-resultado",role:"status",children:totalResultados===0?"Nenhum capítulo, seção ou exercício encontrado para “"+busca.trim()+"”. Limpe a busca para ver a trilha inteira.":totalResultados+(totalResultados===1?" capítulo encontrado":" capítulos encontrados")+" para “"+busca.trim()+"” — abertos abaixo com as seções e exercícios correspondentes."})]}),g.map((m)=>{let filtrados=_.filter((v)=>v.level===m).map(filtrarCapitulo).filter(Boolean);if(termo&&filtrados.length===0)return null;let capitulos=_.filter((v)=>v.level===m),exerciciosNivel=capitulos.reduce((x,v)=>x+v.exercises.length,0),xpNivel=capitulos.reduce((x,v)=>x+v.exercises.reduce((y,z)=>y+z.xp,0),0);return A.jsxs("section",{"aria-label":`Fase ${m}`,className:"home-nivel",children:[A.jsxs("div",{className:"home-nivel-topo",children:[A.jsx("h3",{className:"font-display font-extrabold text-white",children:m}),A.jsx("span",{children:`${capitulos.length} capítulos · ${exerciciosNivel} exercícios · ${fmt(xpNivel)} XP`})]}),A.jsx("div",{className:"capitulos-lista",children:filtrados.map(({capitulo:v,secoes:secoesVisiveis,exercicios:exerciciosVisiveis})=>{let C=v.exercises.filter((T)=>t.get(T.id)?.solved).length,xpCapitulo=v.exercises.reduce((x,y)=>x+y.xp,0),concluido=C===v.exercises.length,aberto=!!termo||!!abertos[v.id],lido=o.has(v.id);return A.jsxs("article",{className:"capitulo-linha"+(concluido?" concluido":"")+(aberto?" aberto":""),children:[A.jsxs("div",{className:"capitulo-linha-topo",children:[A.jsx("span",{className:"capitulo-numero","aria-hidden":"true",children:concluido?"✓":v.number}),A.jsxs("div",{className:"capitulo-linha-texto",children:[A.jsx("button",{type:"button",onClick:()=>d(v.id),className:"capitulo-titulo-btn font-display","aria-label":"Abrir a página do capítulo "+v.number+": "+v.title,children:v.title}),A.jsx("p",{className:"capitulo-subtitulo",children:v.subtitle}),A.jsxs("p",{className:"capitulo-meta-linha",children:[v.sections.length+" seções · "+v.exercises.length+" exercícios · ",A.jsx("span",{className:"xp",children:fmt(xpCapitulo)+" XP"})," · "+C+"/"+v.exercises.length+" resolvidos",lido&&A.jsx("span",{className:"lido",children:" · lido ✓"}),concluido&&A.jsx("span",{className:"feito",children:" · concluído ✓"})]})]}),A.jsx("div",{className:"capitulo-progresso-mini","aria-hidden":"true",children:A.jsx(yo,{value:C,total:v.exercises.length})}),A.jsxs("button",{type:"button",onClick:()=>alternarCapitulo(v.id),disabled:!!termo,"aria-expanded":aberto,"aria-controls":"capitulo-painel-"+v.id,"aria-label":termo?"Capítulo "+v.number+" aberto pela busca":(aberto?"Recolher":"Expandir")+" seções e exercícios do capítulo "+v.number,className:"capitulo-expandir font-display",children:[A.jsx("span",{children:termo?"Aberto":aberto?"Recolher":"Seções e exercícios"}),A.jsx("span",{className:"capitulo-seta","aria-hidden":"true",children:aberto?"▴":"▾"})]})]}),aberto&&A.jsxs("div",{id:"capitulo-painel-"+v.id,className:"capitulo-painel",children:[A.jsxs("div",{className:"capitulo-coluna",children:[A.jsx("h4",{className:"capitulo-coluna-titulo font-display",children:"Seções de teoria"}),A.jsx("div",{className:"home-itens-lista",children:secoesVisiveis.map((sec)=>{let numeroReal=v.sections.indexOf(sec)+1;return A.jsxs("button",{type:"button",onClick:()=>d(v.id,sec.id),className:"home-item","aria-label":"Abrir a teoria da seção "+numeroReal+" do capítulo "+v.number+": "+sec.title,children:[A.jsxs("span",{className:"home-item-numero","aria-hidden":"true",children:[numeroReal,"."]}),A.jsxs("span",{className:"home-item-texto",children:[A.jsx("span",{className:"home-item-titulo font-display",children:sec.title}),A.jsx("span",{className:"home-item-resumo",children:resumoSecao(sec)}),lido&&A.jsx("span",{className:"home-item-estado lida",children:"lida ✓"})]})]},sec.id)})})]}),A.jsxs("div",{className:"capitulo-coluna",children:[A.jsx("h4",{className:"capitulo-coluna-titulo font-display",children:"Exercícios"}),A.jsx("div",{className:"home-itens-lista",children:exerciciosVisiveis.map((ex)=>{let prog=t.get(ex.id),numeroReal=v.exercises.indexOf(ex)+1,rascunho=!prog?.solved&&prog?.draft&&prog.draft.trim()!==""&&prog.draft!==ex.starter;return A.jsxs("button",{type:"button",onClick:()=>abrirExercicio(v.id,ex.id),className:"home-item"+(prog?.solved?" resolvido":""),"aria-label":"Abrir o exercício "+v.number+"."+numeroReal+": "+ex.title,children:[A.jsxs("span",{className:"home-item-numero","aria-hidden":"true",children:[v.number,".",numeroReal]}),A.jsxs("span",{className:"home-item-texto",children:[A.jsx("span",{className:"home-item-titulo font-display",children:ex.title}),A.jsx("span",{className:"home-item-resumo",children:ex.concepts.join(" · ")}),prog?.solved?A.jsx("span",{className:"home-item-estado resolvido",children:"✓ resolvido"}):rascunho?A.jsx("span",{className:"home-item-estado rascunho",children:"rascunho salvo"}):prog&&prog.attempts>0?A.jsx("span",{className:"home-item-estado tentativas",children:prog.attempts+(prog.attempts===1?" tentativa":" tentativas")}):null]}),A.jsxs("span",{className:"home-item-meta",children:[A.jsx("span",{className:`inline-flex items-center rounded-full px-2.5 py-1 font-display text-[12px] font-bold ${r8[ex.difficulty]}`,children:ex.difficulty}),A.jsx("span",{className:"xp-pill font-display",children:ex.xp+" XP"})]})]},ex.id)})})]})]})]},v.id)})})]},m)}),Gu.length>0&&A.jsxs("section",{"aria-label":"Próximos capítulos",className:"mt-8",children:[A.jsx("h2",{className:"font-display text-lg font-extrabold text-white",children:"Próximos capítulos"}),A.jsx("p",{className:"mt-1 text-sm text-[var(--dim)]",children:"O curso cresce em lotes sobre esta plataforma — seu progresso acompanha."}),A.jsx("ul",{className:"mt-3 space-y-2",children:Gu.map((m)=>A.jsxs("li",{className:"flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 opacity-70",children:[A.jsx(Rt,{size:16,className:"shrink-0 text-[var(--dim)]"}),A.jsxs("span",{className:"flex-1 text-sm text-[#e5e5e0]",children:[A.jsxs("strong",{className:"font-display",children:["Cap. ",m.number]})," · ",m.title]}),A.jsx("span",{className:"text-[12px] text-[var(--dim)]",children:m.level})]},m.number))})]}),A.jsxs("footer",{className:"home-rodape",children:[A.jsx("h2",{className:"font-display font-extrabold text-white",children:"Depois deste curso"}),A.jsxs("div",{className:"home-trilha-links",children:[A.jsxs("a",{href:"https://albertosena.github.io/curso-react/",target:"_blank",rel:"noopener noreferrer",className:"home-trilha-link react",children:[A.jsx("span",{className:"passo font-display",children:"Passo 2 · Front-end"}),A.jsx("strong",{className:"font-display",children:"Curso de React →"}),A.jsx("span",{children:"React por dentro, HTML/CSS integrados, Next.js e React Native até o nível mestre."})]}),A.jsxs("a",{href:"https://albertosena.github.io/curso-nestjs/",target:"_blank",rel:"noopener noreferrer",className:"home-trilha-link nest",children:[A.jsx("span",{className:"passo font-display",children:"Passo 3 · Back-end"}),A.jsx("strong",{className:"font-display",children:"Curso de NestJS →"}),A.jsx("span",{children:"Arquitetura avançada: módulos, DI, transações, auth, filas, microserviços e produção."})]}),A.jsxs("a",{href:"https://albertosena.github.io/full-stack-typescript/",target:"_blank",rel:"noopener noreferrer",className:"home-trilha-link fullstack",children:[A.jsx("span",{className:"passo font-display",children:"A trilha inteira"}),A.jsx("strong",{className:"font-display",children:"Full Stack TypeScript →"}),A.jsx("span",{children:"Os três cursos, o método por exercícios e o caminho completo do zero ao especialista."})]})]})]})]})}function k8({chapter:e,initialSectionId:a,read:o,progressById:t,onOpenExercise:s,onOpenChapter:abrirCapitulo,onTeoria,onResumo,onBack:voltar}){let i=Ee(),l=ua.useRef(null),resumoScroll=ua.useRef(0),diretoRef=ua.useRef(!!a),rolouRef=ua.useRef(!1),[modo,setModo]=ua.useState(a?"teoria":"resumo"),[alvo,setAlvo]=ua.useState(a??null),c=He({mutationFn:(u)=>Ye.setChapterRead({chapterId:e.id,read:u,localDate:Ie()}),onSuccess:()=>i.invalidateQueries({queryKey:["state"]}),onError:()=>{}});ua.useEffect(()=>{if(modo==="teoria"&&alvo){let u=window.setTimeout(()=>{l.current?.querySelector(`#${CSS.escape(alvo)}`)?.scrollIntoView({behavior:rolouRef.current&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto",block:"start"});rolouRef.current=!0},80);return()=>window.clearTimeout(u)}},[modo,alvo]);
+return A.jsxs("div",{children:[A.jsxs("section",{id:"trilha-do-curso","aria-label":"Trilha do curso",className:"home-trilha",children:[A.jsxs("div",{className:"home-trilha-topo",children:[A.jsx("h2",{className:"font-display font-black text-white",children:"Capítulos, seções e exercícios"}),A.jsxs("div",{className:"home-busca-linha",children:[A.jsxs("label",{className:"home-busca",children:[A.jsx("span",{className:"home-busca-icone","aria-hidden":"true",children:"⌕"}),A.jsx("input",{type:"search",value:busca,onChange:(ev)=>setBusca(ev.target.value),onKeyDown:(ev)=>{if(ev.key==="Escape")setBusca("")},placeholder:"Buscar capítulo, seção ou exercício…","aria-label":"Buscar capítulo, seção ou exercício",className:"home-busca-input"})]}),busca&&A.jsx("button",{type:"button",onClick:()=>setBusca(""),className:"home-busca-limpar font-display",children:"Limpar"}),A.jsx("button",{type:"button",onClick:expandirTodos,className:"home-expandir-btn font-display",children:"Expandir tudo"}),A.jsx("button",{type:"button",onClick:recolherTodos,className:"home-expandir-btn font-display",children:"Recolher tudo"})]})]}),termo&&A.jsx("p",{className:"home-busca-resultado",role:"status",children:totalResultados===0?"Nenhum capítulo, seção ou exercício encontrado para “"+busca.trim()+"”. Limpe a busca para ver a trilha inteira.":totalResultados+(totalResultados===1?" capítulo encontrado":" capítulos encontrados")+" para “"+busca.trim()+"” — abertos abaixo com as seções e exercícios correspondentes."})]}),g.map((m)=>{let filtrados=_.filter((v)=>v.level===m).map(filtrarCapitulo).filter(Boolean);if(termo&&filtrados.length===0)return null;let capitulos=_.filter((v)=>v.level===m),exerciciosNivel=capitulos.reduce((x,v)=>x+v.exercises.length,0),xpNivel=capitulos.reduce((x,v)=>x+v.exercises.reduce((y,z)=>y+z.xp,0),0);return A.jsxs("section",{"aria-label":`Fase ${m}`,className:"home-nivel",children:[A.jsxs("div",{className:"home-nivel-topo",children:[A.jsx("h3",{className:"font-display font-extrabold text-white",children:m}),A.jsx("span",{className:"home-nivel-meta",children:`· ${capitulos.length} capítulos · ${exerciciosNivel} exercícios`})]}),A.jsx("div",{className:"capitulos-lista",children:filtrados.map(({capitulo:v,secoes:secoesVisiveis,exercicios:exerciciosVisiveis})=>{let C=v.exercises.filter((T)=>t.get(T.id)?.solved).length,xpCapitulo=v.exercises.reduce((x,y)=>x+y.xp,0),concluido=C===v.exercises.length,aberto=!!termo||!!abertos[v.id],lido=o.has(v.id);return A.jsxs("article",{className:"capitulo-linha"+(concluido?" concluido":"")+(aberto?" aberto":"")+(v.id===capituloAtual.id?" atual":""),children:[A.jsxs("div",{className:"capitulo-linha-topo",children:[A.jsx("span",{className:"capitulo-estado","aria-hidden":"true",children:concluido?"✓":""}),A.jsxs("div",{className:"capitulo-linha-texto",children:[A.jsx("button",{type:"button",onClick:()=>d(v.id),className:"capitulo-titulo-btn font-display","aria-label":"Abrir a página do capítulo "+v.number+": "+v.title,children:v.number+". "+v.title}),A.jsx("p",{className:"capitulo-subtitulo",children:v.subtitle})]}),A.jsxs("div",{className:"capitulo-linha-direita",children:[A.jsxs("span",{className:"capitulo-resolvidos",children:[C+"/"+v.exercises.length,A.jsx("span",{className:"capitulo-resolvidos-palavra",children:" resolvidos"})]}),concluido?A.jsx("span",{className:"capitulo-pill concluido",children:"Concluído"}):lido?A.jsx("span",{className:"capitulo-pill lido",children:"Lido"}):null,A.jsx("button",{type:"button",onClick:()=>alternarCapitulo(v.id),disabled:!!termo,"aria-expanded":aberto,"aria-controls":"capitulo-painel-"+v.id,"aria-label":termo?"Capítulo "+v.number+" aberto pela busca":(aberto?"Recolher":"Expandir")+" seções e exercícios do capítulo "+v.number,className:"capitulo-expandir font-display",children:A.jsx("span",{className:"capitulo-seta","aria-hidden":"true",children:aberto?"▴":"▾"})})]})]}),aberto&&A.jsxs("div",{id:"capitulo-painel-"+v.id,className:"capitulo-painel",children:[A.jsxs("div",{className:"capitulo-coluna",children:[A.jsx("h4",{className:"capitulo-coluna-titulo font-display",children:"Seções de teoria"}),A.jsx("div",{className:"home-itens-lista",children:secoesVisiveis.map((sec)=>{let numeroReal=v.sections.indexOf(sec)+1;return A.jsxs("button",{type:"button",onClick:()=>d(v.id,sec.id),className:"home-item home-item--secao"+(lido?" lida":""),"aria-label":"Abrir a teoria da seção "+numeroReal+" do capítulo "+v.number+": "+sec.title,children:[A.jsxs("span",{className:"home-item-numero","aria-hidden":"true",children:[numeroReal,"."]}),A.jsx("span",{className:"home-item-titulo font-display",children:sec.title}),lido&&A.jsx("span",{className:"home-item-check","aria-hidden":"true",children:"✓"})]},sec.id)})})]}),A.jsxs("div",{className:"capitulo-coluna",children:[A.jsx("h4",{className:"capitulo-coluna-titulo font-display",children:"Exercícios"}),A.jsx("div",{className:"home-itens-lista",children:exerciciosVisiveis.map((ex)=>{let prog=t.get(ex.id),numeroReal=v.exercises.indexOf(ex)+1,rascunho=!prog?.solved&&prog?.draft&&prog.draft.trim()!==""&&prog.draft!==ex.starter;return A.jsxs("button",{type:"button",onClick:()=>abrirExercicio(v.id,ex.id),className:"home-item"+(prog?.solved?" resolvido":""),"aria-label":"Abrir o exercício "+v.number+"."+numeroReal+": "+ex.title,children:[A.jsxs("span",{className:"home-item-numero","aria-hidden":"true",children:[v.number,".",numeroReal]}),A.jsx("span",{className:"home-item-titulo font-display",children:ex.title}),A.jsx("span",{className:"home-item-dificuldade",children:"· "+ex.difficulty}),prog?.solved?A.jsx("span",{className:"home-item-check","aria-hidden":"true",children:"✓"}):rascunho?A.jsx("span",{className:"home-item-rascunho",children:"rascunho"}):null]},ex.id)})})]})]})]},v.id)})})]},m)}),Gu.length>0&&A.jsxs("section",{"aria-label":"Próximos capítulos",className:"mt-8",children:[A.jsx("h2",{className:"font-display text-lg font-extrabold text-white",children:"Próximos capítulos"}),A.jsx("p",{className:"mt-1 text-sm text-[var(--dim)]",children:"O curso cresce em lotes sobre esta plataforma — seu progresso acompanha."}),A.jsx("ul",{className:"mt-3 space-y-2",children:Gu.map((m)=>A.jsxs("li",{className:"flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 opacity-70",children:[A.jsx(Rt,{size:16,className:"shrink-0 text-[var(--dim)]"}),A.jsxs("span",{className:"flex-1 text-sm text-[#e5e5e0]",children:[A.jsxs("strong",{className:"font-display",children:["Cap. ",m.number]})," · ",m.title]}),A.jsx("span",{className:"text-[12px] text-[var(--dim)]",children:m.level})]},m.number))})]}),A.jsxs("footer",{className:"home-rodape",children:[A.jsx("h2",{className:"font-display font-extrabold text-white",children:"Depois deste curso"}),A.jsxs("div",{className:"home-trilha-links",children:[A.jsxs("a",{href:"https://albertosena.github.io/curso-react/",target:"_blank",rel:"noopener noreferrer",className:"home-trilha-link react",children:[A.jsx("span",{className:"passo font-display",children:"Passo 2 · Front-end"}),A.jsx("strong",{className:"font-display",children:"Curso de React →"}),A.jsx("span",{children:"React por dentro, HTML/CSS integrados, Next.js e React Native até o nível mestre."})]}),A.jsxs("a",{href:"https://albertosena.github.io/curso-nestjs/",target:"_blank",rel:"noopener noreferrer",className:"home-trilha-link nest",children:[A.jsx("span",{className:"passo font-display",children:"Passo 3 · Back-end"}),A.jsx("strong",{className:"font-display",children:"Curso de NestJS →"}),A.jsx("span",{children:"Arquitetura avançada: módulos, DI, transações, auth, filas, microserviços e produção."})]}),A.jsxs("a",{href:"https://albertosena.github.io/full-stack-typescript/",target:"_blank",rel:"noopener noreferrer",className:"home-trilha-link fullstack",children:[A.jsx("span",{className:"passo font-display",children:"A trilha inteira"}),A.jsx("strong",{className:"font-display",children:"Full Stack TypeScript →"}),A.jsx("span",{children:"Os três cursos, o método por exercícios e o caminho completo do zero ao especialista."})]})]})]})]})}function k8({chapter:e,initialSectionId:a,read:o,progressById:t,onOpenExercise:s,onOpenChapter:abrirCapitulo,onTeoria,onResumo,onBack:voltar}){let i=Ee(),l=ua.useRef(null),resumoScroll=ua.useRef(0),diretoRef=ua.useRef(!!a),rolouRef=ua.useRef(!1),[modo,setModo]=ua.useState(a?"teoria":"resumo"),[alvo,setAlvo]=ua.useState(a??null),c=He({mutationFn:(u)=>Ye.setChapterRead({chapterId:e.id,read:u,localDate:Ie()}),onSuccess:()=>i.invalidateQueries({queryKey:["state"]}),onError:()=>{}});ua.useEffect(()=>{if(modo==="teoria"&&alvo){let u=window.setTimeout(()=>{l.current?.querySelector(`#${CSS.escape(alvo)}`)?.scrollIntoView({behavior:rolouRef.current&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches?"smooth":"auto",block:"start"});rolouRef.current=!0},80);return()=>window.clearTimeout(u)}},[modo,alvo]);
 ua.useEffect(()=>{if(a){setAlvo(a);setModo("teoria")}else setModo((atual)=>{if(atual==="teoria"){window.setTimeout(()=>window.scrollTo({top:resumoScroll.current}),30);return"resumo"}return atual})},[a]);let d=e.exercises.filter((u)=>t.get(u.id)?.solved).length,capIdx=_.findIndex((u)=>u.id===e.id),capAnterior=_[capIdx-1]??null,capProximo=_[capIdx+1]??null,rolarExercicios=()=>{let u=l.current?.querySelector("#exercicios-do-capitulo");u&&u.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})},irExercicios=()=>{if(modo!=="resumo"){setModo("resumo"),onResumo&&onResumo(),window.setTimeout(rolarExercicios,90)}else rolarExercicios()},abrirSecao=u=>{resumoScroll.current=window.scrollY,diretoRef.current=!1,setAlvo(u),setModo("teoria"),onTeoria&&onTeoria(u)},voltarResumo=()=>{setModo("resumo"),onResumo&&onResumo(),window.setTimeout(()=>window.scrollTo({top:resumoScroll.current}),30)};return A.jsxs("div",{ref:l,children:[A.jsxs("div",{className:"voltar-bar",children:[A.jsx("button",{type:"button",onClick:modo==="teoria"&&!diretoRef.current?voltarResumo:voltar,"aria-label":modo==="teoria"&&!diretoRef.current?"Voltar para a visão geral do capítulo":"Voltar para a tela anterior",className:"voltar-btn font-display",children:[A.jsx("span",{className:"btn-icone","aria-hidden":"true",children:"\u2190"}),A.jsx("span",{children:"Voltar"})]}),A.jsx("button",{type:"button",onClick:irExercicios,"aria-label":"Ir para os exercícios deste capítulo",className:"exercicios-btn font-display",children:[A.jsx("span",{children:"Exercícios"}),A.jsx("span",{className:"btn-icone","aria-hidden":"true",children:"\u2192"})]}),A.jsxs("span",{className:"capitulo-label min-w-0 flex-1 truncate text-sm text-[var(--dim)]",children:["Capítulo ",e.number," · ",e.title]})]}),modo==="resumo"?A.jsxs(A.Fragment,{children:[A.jsxs("header",{className:"capitulo-topo",children:[A.jsxs("h2",{className:"font-display font-black text-white",children:["Capítulo ",e.number," — ",e.title]}),A.jsx("p",{className:"capitulo-descricao",children:e.subtitle}),A.jsxs("div",{className:"capitulo-progresso-linha font-display",children:[A.jsx(yo,{value:d,total:e.exercises.length}),A.jsxs("span",{children:[d,"/",e.exercises.length," exercícios",o?" · capítulo lido ✓":""]})]})]}),A.jsx(_u,{chapter:e,indexOnly:!0,onOpenSection:abrirSecao,solvedCount:d,totalExercises:e.exercises.length}),A.jsx("section",{id:"exercicios-do-capitulo","aria-label":"Exercícios do capítulo",className:"capitulo-exercicios",children:[A.jsx("h3",{className:"exercicios-titulo font-display",children:"Exercícios"}),A.jsx("div",{className:"exercicios-lista",children:e.exercises.map((u,p)=>{let g=t.get(u.id);return A.jsxs("button",{type:"button",onClick:()=>s(e.id,u.id),className:`exercicio-item flex w-full text-left${g?.solved?" resolvido":""}`,children:[A.jsxs("span",{className:"exercicio-numero","aria-hidden":"true",children:[e.number,".",p+1]}),A.jsxs("span",{className:"exercicio-texto",children:[A.jsx("span",{className:"exercicio-titulo font-display text-white",children:u.title}),A.jsxs("span",{className:"exercicio-descricao",children:[u.concepts.join(" · "),g&&g.attempts>0&&!g.solved?` · ${g.attempts} tentativa${g.attempts>1?"s":""}`:""]}),g?.solved&&A.jsxs("span",{className:"exercicio-resolvido font-display",children:[A.jsx(Re,{size:15,strokeWidth:3}),"resolvido"]})]}),A.jsxs("span",{className:"exercicio-meta",children:[A.jsx("span",{className:`inline-flex items-center rounded-full px-2.5 py-1 font-display text-[12px] font-bold ${r8[u.difficulty]}`,children:u.difficulty}),A.jsxs("span",{className:"xp-pill font-display",children:[u.xp," XP"]})]})]},u.id)})})]}),A.jsxs("nav",{"aria-label":"Capítulo anterior e próximo",className:"capitulo-nav",children:[capAnterior?A.jsxs("button",{type:"button",onClick:()=>abrirCapitulo&&abrirCapitulo(capAnterior.id),className:"capitulo-nav-btn anterior font-display","aria-label":"Capítulo anterior: "+capAnterior.title,children:[A.jsx("span",{"aria-hidden":"true",children:"←"}),A.jsxs("span",{className:"capitulo-nav-texto",children:[A.jsx("small",{children:"Capítulo "+capAnterior.number}),A.jsx("strong",{children:capAnterior.title})]})]}):A.jsx("span",{className:"capitulo-nav-vazio"}),capProximo?A.jsxs("button",{type:"button",onClick:()=>abrirCapitulo&&abrirCapitulo(capProximo.id),className:"capitulo-nav-btn proximo font-display","aria-label":"Próximo capítulo: "+capProximo.title,children:[A.jsxs("span",{className:"capitulo-nav-texto",children:[A.jsx("small",{children:"Capítulo "+capProximo.number}),A.jsx("strong",{children:capProximo.title})]}),A.jsx("span",{"aria-hidden":"true",children:"→"})]}):A.jsx("span",{className:"capitulo-nav-vazio"})]})]}):A.jsxs(A.Fragment,{children:[A.jsxs("div",{className:"teoria-cabecalho",children:[A.jsxs("h3",{className:"font-display font-extrabold text-white",children:["Teoria do capítulo ",e.number]}),A.jsx("p",{children:e.subtitle})]}),A.jsx("div",{className:"teoria-intro",children:A.jsx(ca,{text:e.intro})}),A.jsx(_u,{chapter:e,solvedCount:d,totalExercises:e.exercises.length,onOpenSection:(sec)=>{diretoRef.current=!1,setAlvo(sec),onTeoria&&onTeoria(sec)}}),A.jsx("button",{type:"button",onClick:irExercicios,"aria-label":"Ir para os exercícios deste capítulo",className:"exercicios-cta font-display",children:[A.jsx("span",{children:"Ir para os exercícios"}),A.jsx("span",{className:"btn-icone","aria-hidden":"true",children:"\u2192"})]}),A.jsxs("div",{className:"capitulo-fechamento mt-6",children:[A.jsx("p",{className:"bloco-rotulo font-display",children:"Resumo"}),A.jsx("h3",{className:"font-display text-lg font-extrabold text-white",children:"Fechando o capítulo"}),A.jsx("div",{className:"mt-2",children:A.jsx(ca,{text:e.summary})}),A.jsxs("button",{type:"button",onClick:()=>c.mutate(!o),"aria-pressed":o,className:`mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl font-display text-base font-extrabold ${o?"border border-[#14532d] bg-[#0d1f12] text-[#4ade80]":"btn-primario bg-[var(--accent)] text-[var(--on-accent)]"}`,children:[A.jsx(Re,{size:19,strokeWidth:3}),o?"Capítulo lido — toque para desmarcar":"Marcar capítulo como lido"]})]})]})]})}function R8({exerciseId:e,progressById:a,editorFontSize:o,noHintsSpecialist:t,onBack:s,onOpenExercise:i,onOpenChapter:abrirCapitulo}){let l=Jc(e);if(!l)return A.jsxs("div",{className:"py-16 text-center",children:[A.jsx("p",{className:"text-white",children:"Exercício não encontrado."}),A.jsx("button",{type:"button",onClick:s,className:"mt-4 min-h-11 rounded-xl bg-[var(--accent)] px-5 font-display font-extrabold text-[var(--on-accent)]",children:"Voltar"})]});let{chapter:c,exercise:d}=l,u=c.exercises.findIndex((g)=>g.id===d.id),p=c.exercises[u+1]??null;if(!p)p=_[_.findIndex((m)=>m.id===c.id)+1]?.exercises[0]??null;let anterior=c.exercises[u-1]??null;if(!anterior){let capAnterior=_[_.findIndex((m)=>m.id===c.id)-1];anterior=capAnterior?.exercises[capAnterior.exercises.length-1]??null}return A.jsx(W5,{chapter:c,exercise:d,progress:a.get(d.id),nextExercise:p,prevExercise:anterior,editorFontSize:o,noHintsSpecialist:t,onBack:s,onOpenExercise:i,onOpenChapter:abrirCapitulo})}var Ku=r(je()),I8=new nm({defaultOptions:{queries:{retry:1}}}),nU=document.getElementById("root");if(!nU)throw Error("missing root element");rU.createRoot(nU).render(Ku.jsx(tU.StrictMode,{children:Ku.jsx(fm,{client:I8,children:Ku.jsx(oU,{})})}));})();
 </script>
     <script>
