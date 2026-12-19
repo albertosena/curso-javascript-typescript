@@ -1347,6 +1347,335 @@
         .prose-curso { font-size:1.05rem !important; }
       }
 
+      /* ===== Clean flat (padrão NestJS): divisórias, sem caixas =====
+         Mesmo fundo claro e escala tipográfica; saem molduras, fundos de
+         card, sombras e brilhos. O texto usa a largura real da tela. */
+      :root {
+        --radius-xl:.55rem; --radius-2xl:.65rem; --radius-3xl:.75rem;
+        --line:#3d5a8a; --hover:#1e3157;
+      }
+      body::before { background:#17253f; }
+      .app-main {
+        max-width:85rem; padding-inline:clamp(1rem, 2.4vw, 2rem); padding-top:.9rem;
+      }
+      .app-main--exercise { max-width:74rem; }
+      .app-main--tools { max-width:82rem; }
+      button { min-height:2.75rem; }
+
+      /* Botões planos, sem gradiente nem brilho */
+      .btn-primario,
+      button[class~="bg-[var(--accent)]"],
+      button[class~="min-h-12"][class~="bg-[var(--accent)]"],
+      button[class~="min-h-13"][class~="bg-[var(--accent)]"] {
+        background-image:none; box-shadow:none; border-color:transparent;
+      }
+      [class~="bg-[var(--accent)]"] { box-shadow:none; }
+      @media (hover:hover) {
+        .btn-primario:not(:disabled):hover,
+        button[class~="bg-[var(--accent)]"]:not(:disabled):hover,
+        button[class~="min-h-12"][class~="bg-[var(--accent)]"]:not(:disabled):hover,
+        button[class~="min-h-13"][class~="bg-[var(--accent)]"]:not(:disabled):hover {
+          transform:none; filter:brightness(1.06); box-shadow:none;
+        }
+        button[class~="bg-[var(--surface)]"]:hover,
+        button[class~="bg-[var(--surface2)]"]:hover { background:var(--hover); }
+      }
+
+      /* Caixas genéricas viram blocos planos com divisória */
+      div[class~="bg-[var(--surface)]"],
+      section[class~="bg-[var(--surface)]"] {
+        background:transparent; border-color:transparent; box-shadow:none;
+      }
+      div[class~="bg-[var(--surface2)]"] { background:transparent; box-shadow:none; }
+      button[class~="bg-[var(--surface)]"],
+      button[class~="bg-[var(--surface2)]"] {
+        background:transparent; border-color:var(--line); box-shadow:none;
+      }
+      input[class~="bg-[var(--surface)]"],
+      input[class~="bg-[var(--surface2)]"] { background:#1c2f52; border-color:var(--line); }
+      div[class~="bg-[var(--surface)]"][class~="p-3.5"],
+      div[class~="bg-[var(--surface2)]"][class~="p-3.5"],
+      div[class~="bg-[var(--surface2)]"][class~="p-3"] {
+        border-top:1px solid var(--line); border-radius:0; padding-inline:.15rem;
+      }
+      section[class~="bg-[var(--surface)]"][class~="p-4"] {
+        border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+        border-radius:0; padding-inline:.15rem;
+      }
+      /* Avisos, sucesso e erro: só a divisória colorida */
+      div[class~="bg-[#1d1a05]"][class~="border"],
+      div[class~="bg-[#0d1f12]"][class~="border"],
+      div[class~="bg-[#2a1215]"][class~="border"],
+      section[class~="bg-[#1a0d0d]"] {
+        background:transparent; border:0; border-radius:0; padding-inline:.15rem;
+      }
+      div[class~="bg-[#1d1a05]"][class~="border"] { border-top:1px solid rgba(255,214,10,.55); }
+      div[class~="bg-[#0d1f12]"][class~="border"] { border-top:1px solid rgba(94,234,176,.6); }
+      div[class~="bg-[#2a1215]"][class~="border"],
+      section[class~="bg-[#1a0d0d]"] { border-top:1px solid rgba(240,113,140,.65); }
+      /* Pílulas de dificuldade/XP viram texto */
+      span[class~="rounded-full"][class~="bg-[#12351c]"],
+      span[class~="rounded-full"][class~="bg-[#3a3205]"],
+      span[class~="rounded-full"][class~="bg-[#3d1e05]"],
+      span[class~="rounded-full"][class~="bg-[#3b0a1e]"] {
+        background:transparent !important; border:0; padding-inline:0;
+      }
+      .home-item-meta .xp-pill, .exercicio-meta .xp-pill {
+        background:transparent; color:#c9d9f0; padding:0;
+      }
+      /* Cabeçalho da prévia ao vivo continua escuro sobre o painel branco */
+      div[class~="bg-white"] > div:first-child { background:#283f66; }
+
+      /* Barra Voltar/Exercícios fina; abas inferiores enxutas no desktop */
+      .voltar-bar {
+        top:.5rem; min-height:0; margin-bottom:.9rem; padding:.3rem .35rem;
+        border:1px solid var(--line); border-radius:.7rem;
+        background:rgba(23,37,63,.94); box-shadow:none;
+      }
+      .voltar-btn, .exercicios-btn {
+        min-height:2.55rem; padding:.3rem .85rem; gap:.4rem;
+        border-radius:.55rem; font-size:.9rem;
+      }
+      .voltar-btn { background:transparent; border-color:var(--line); }
+      .exercicios-btn {
+        background:#ffd60a; background-image:none; box-shadow:none; border-color:transparent;
+      }
+      .btn-icone { width:auto; height:auto; background:none !important; }
+      .capitulo-label-btn { min-height:2.65rem; font-size:.92rem; }
+      @media (hover:hover) {
+        .voltar-btn:hover { background:var(--hover); border-color:rgba(255,214,10,.65); transform:none; }
+        .exercicios-btn:hover { filter:brightness(1.06); transform:none; }
+      }
+      .tabs-exercicio {
+        top:4.15rem !important; padding:.25rem; border-radius:.65rem;
+        border-color:var(--line); background:rgba(23,37,63,.95);
+      }
+      .tabs-exercicio button { border-radius:.45rem; }
+      @media (min-width:64rem) {
+        .app-tab { min-height:3.2rem; font-size:.88rem !important; }
+        .app-nav-inner { max-width:40rem; }
+        .app-main {
+          padding-bottom:calc(5.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+      }
+
+      /* Home: hero sem moldura, capítulos e itens em linhas com divisória */
+      .home-hero {
+        background:transparent; border:0; border-radius:0; box-shadow:none;
+        padding:1.3rem 0 .3rem;
+      }
+      .home-hero-grade { max-width:62rem; }
+      .home-subtitulo { max-width:58rem; }
+      .home-cta-primario, .home-cta-secundario {
+        min-height:3rem; border-radius:.6rem; padding:.65rem 1.25rem; box-shadow:none;
+      }
+      .home-cta-secundario { border-color:var(--line); }
+      .home-progresso {
+        padding:.95rem 0 1.05rem;
+        border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+      }
+      .home-progresso-fim { background:transparent; border-radius:0; padding:.2rem 0 0; }
+      .home-trilha { margin-top:1.5rem; }
+      .home-trilha-intro { max-width:62rem; }
+      .home-busca-input, .home-busca-limpar, .home-expandir-btn {
+        min-height:2.9rem; border-radius:.6rem; border-color:var(--line);
+      }
+      .home-busca-input { background:#1c2f52; }
+      .home-busca-limpar, .home-expandir-btn { background:transparent; }
+      .home-nivel { margin-top:1.7rem; }
+      .capitulos-lista { gap:0; margin-top:.6rem; border-top:1px solid var(--line); }
+      .capitulo-linha {
+        background:transparent; border:0; border-bottom:1px solid var(--line);
+        border-radius:0; overflow:visible;
+      }
+      .capitulo-linha.concluido { border-bottom-color:rgba(94,234,176,.5); }
+      .capitulo-linha-topo { align-items:flex-start; gap:.95rem; padding:.95rem .35rem; }
+      .capitulo-linha .capitulo-numero {
+        display:block; width:auto; height:auto; min-width:2rem; padding-top:.55rem;
+        background:transparent; color:#ffd60a; border-radius:0; font-size:1.05rem;
+      }
+      .capitulo-linha.concluido .capitulo-numero { background:transparent; color:#5eeab0; }
+      .capitulo-titulo-btn { min-height:2.4rem; padding:.15rem 0; }
+      .capitulo-expandir {
+        min-height:2.65rem; margin-top:.3rem; padding:.45rem .9rem; border-radius:.6rem;
+        border-color:var(--line); background:transparent;
+      }
+      .capitulo-progresso-mini { margin-top:1.05rem; }
+      .capitulo-painel {
+        gap:.9rem 2.5rem; padding:.9rem .35rem 1.15rem;
+        border-top:1px solid var(--line); background:transparent;
+      }
+      .capitulo-coluna-titulo { margin-bottom:.35rem; }
+      .home-itens-lista { gap:0; }
+      .home-item {
+        min-height:0; padding:.8rem .35rem; gap:.8rem;
+        background:transparent; border:0; border-top:1px solid var(--line); border-radius:0;
+      }
+      .home-item.resolvido { border-top-color:var(--line); }
+      @media (hover:hover) {
+        .home-item:hover, .capitulo-expandir:not(:disabled):hover,
+        .home-busca-limpar:hover, .home-expandir-btn:hover {
+          background:var(--hover); border-color:var(--line); transform:none;
+        }
+        .home-item:hover { box-shadow:inset 2px 0 0 #ffd60a; }
+      }
+      .home-item:focus-visible, .capitulo-expandir:focus-visible,
+      .capitulo-titulo-btn:focus-visible { background:var(--hover); }
+      .home-item:active, .capitulo-expandir:not(:disabled):active { background:#26385c; }
+      .home-rodape { margin-top:2.2rem; padding-top:1.2rem; border-top-color:var(--line); }
+      .home-trilha-links { gap:0 2.5rem; margin-top:.6rem; }
+      .home-trilha-link {
+        background:transparent; border:0; border-top:1px solid var(--line);
+        border-radius:0; padding:1rem .35rem;
+      }
+      @media (hover:hover) {
+        .home-trilha-link:hover { background:var(--hover); transform:none; }
+      }
+
+      /* Capítulo: índice e exercícios em linhas planas */
+      .capitulo-topo { padding:.2rem 0 .95rem; border-bottom:1px solid var(--line); }
+      .capitulo-descricao { max-width:68rem; }
+      .secoes-indice {
+        background:transparent; border:0; border-radius:0; box-shadow:none;
+        padding:1.1rem 0 .3rem; margin-bottom:.5rem;
+      }
+      .secoes-lista { gap:0 2.5rem; }
+      .secao-item, .exercicio-item {
+        min-height:0; padding:.85rem .35rem;
+        background:transparent; border:0; border-top:1px solid var(--line); border-radius:0;
+      }
+      .secao-item.ativa {
+        background:rgba(255,214,10,.07); box-shadow:inset 2px 0 0 #ffd60a;
+      }
+      .exercicio-item.resolvido { border-top-color:var(--line); }
+      @media (hover:hover) {
+        .secao-item:hover, .exercicio-item:hover {
+          background:var(--hover); border-color:var(--line); transform:none;
+          box-shadow:inset 2px 0 0 #ffd60a;
+        }
+      }
+      .secao-item:focus-visible, .exercicio-item:focus-visible { background:var(--hover); }
+      .secao-item:active, .exercicio-item:active { background:#26385c; }
+      .capitulo-exercicios {
+        margin-top:1.3rem; padding-top:1.1rem; border-top:1px solid var(--line);
+      }
+      .exercicios-lista { gap:0 2.5rem; margin-top:.5rem; }
+      .exercicios-cta {
+        min-height:3.1rem; margin-top:1.3rem; border-radius:.65rem;
+        background:#ffd60a; background-image:none; box-shadow:none; border-color:transparent;
+      }
+      @media (hover:hover) { .exercicios-cta:hover { filter:brightness(1.06); transform:none; } }
+      .exercicio-nav, .capitulo-nav { gap:.8rem; margin-top:1.4rem; }
+      .exercicio-nav-btn, .capitulo-nav-btn {
+        min-height:3.4rem; padding:.65rem .95rem; border-radius:.65rem; border-color:var(--line);
+      }
+      .exercicio-nav-btn:not(.btn-primario), .capitulo-nav-btn { background:transparent; }
+      @media (hover:hover) {
+        .exercicio-nav-btn:not(.btn-primario):hover, .capitulo-nav-btn:hover {
+          background:var(--hover); border-color:rgba(255,214,10,.7); transform:none;
+        }
+      }
+
+      /* Teoria: sem caixas, blocos separados por divisória, texto largo */
+      .teoria-cabecalho { margin:1rem 0 .35rem; }
+      .teoria-intro, .teoria-secao, .capitulo-fechamento {
+        background:transparent; border:0; border-radius:0; box-shadow:none; padding:0;
+      }
+      .teoria-intro {
+        padding-bottom:1.15rem; margin-bottom:0; border-bottom:1px solid var(--line);
+      }
+      .teoria-secoes { gap:0; }
+      .teoria-secao {
+        padding:1.35rem 0 1.5rem; border-bottom:1px solid var(--line);
+        scroll-margin-top:4.6rem;
+      }
+      .teoria-secao.ativa { border-bottom-color:rgba(255,214,10,.55); }
+      .teoria-secao-topo { align-items:flex-start; gap:.75rem; }
+      .teoria-selo {
+        min-width:0; height:auto; padding:.18rem 0 0;
+        background:transparent; color:#ffd60a; border-radius:0; box-shadow:none;
+        font-size:.98rem;
+      }
+      .teoria-secao-rotulo {
+        margin:0 0 .2rem; font-size:.74rem; letter-spacing:.07em; color:#a9c0de;
+      }
+      .teoria-secao h3 { font-size:clamp(1.2rem, 2.4vw, 1.45rem); }
+      .teoria-corpo { gap:0; margin-top:.95rem; }
+      .teoria-subbloco, .teoria-anotacao {
+        background:transparent; border:0; border-radius:0;
+        padding:1.05rem 0 0; margin-top:1.05rem;
+        border-top:1px solid rgba(61,90,138,.65);
+      }
+      .teoria-corpo > .teoria-subbloco:first-child {
+        border-top:0; padding-top:0; margin-top:0;
+      }
+      .teoria-rotulo {
+        margin:0 0 .55rem; font-size:.84rem; letter-spacing:.02em; text-transform:none;
+      }
+      .teoria-rotulo::before { width:.45rem; height:.45rem; }
+      .capitulo-fechamento {
+        margin-top:1.4rem; padding-top:1.15rem; border-top:1px solid var(--line);
+      }
+      /* Exemplo executável: painel de código enxuto, sem caixa-mãe pesada */
+      .teoria-corpo > div[class~="overflow-hidden"] {
+        margin-top:1.15rem; border:1px solid var(--line); border-radius:.65rem;
+        background:transparent;
+      }
+      .teoria-corpo > div[class~="overflow-hidden"] > div:first-child {
+        background:transparent; border-bottom-color:var(--line); padding:.3rem;
+      }
+      .teoria-corpo > div[class~="overflow-hidden"] button { min-height:2.5rem; }
+      .teoria-corpo > div[class~="overflow-hidden"] pre.code-scroll {
+        border:0; border-radius:0;
+      }
+      .teoria-corpo > div[class~="overflow-hidden"] pre.code-scroll[class~="border-t"] {
+        border-top:1px solid var(--line);
+      }
+
+      /* Texto e código: largura real, inline discreto, painel enxuto */
+      .prose-curso { font-size:1.02rem !important; line-height:1.65; }
+      .prose-curso p, .prose-curso li { max-width:68rem; line-height:1.65; }
+      .prose-curso p { margin-bottom:.75em; }
+      .prose-curso ul, .prose-curso ol { margin-bottom:.75em; }
+      .prose-curso h4 { margin:.95em 0 .4em; }
+      .prose-curso code {
+        background:rgba(255,214,10,.06); border:0; border-radius:.3rem;
+        padding:.05em .3em; color:#ffe45c; font-size:.9em;
+      }
+      .prose-curso table { max-width:68rem; }
+      .prose-curso th, .prose-curso td { border-color:var(--line); }
+      .prose-curso th { background:rgba(255,255,255,.04); }
+      pre.code-scroll {
+        border:1px solid var(--line); border-radius:.65rem; box-shadow:none;
+        padding:14px 16px; font-size:14px !important; line-height:1.65;
+      }
+      .editor-textarea { border-radius:.65rem; }
+      .editor-overlay { border-radius:.6rem; }
+
+      /* Ferramentas: seções separadas por divisória */
+      .app-main--tools section[id^="ferramenta-"] {
+        margin-top:2rem; padding-top:1.35rem; border-top:1px solid var(--line);
+      }
+
+      @media (max-width:44rem) {
+        .capitulo-linha-topo { padding:.9rem .2rem; }
+        .capitulo-painel { padding:.85rem .2rem 1rem; }
+        .home-item, .secao-item, .exercicio-item { padding:.8rem .2rem; }
+      }
+      @media (max-width:30rem) {
+        .home-hero { padding:1rem 0 .2rem; }
+        .teoria-secao { padding:1.15rem 0 1.3rem; }
+        .teoria-selo { font-size:.92rem; }
+        .prose-curso { font-size:1.01rem !important; }
+        .voltar-bar { gap:.4rem; padding:.3rem; }
+        .voltar-btn, .exercicios-btn { min-height:2.75rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .home-item:hover, .secao-item:hover, .exercicio-item:hover,
+        .home-trilha-link:hover, .voltar-btn:hover, .exercicios-btn:hover,
+        .exercicio-nav-btn:hover, .capitulo-nav-btn:hover { transform:none; }
+      }
+
     </style>
   </head>
   <body>
